@@ -1,0 +1,165 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --cor-erro: #dc2626;
+  --cor-sucesso: #16a34a;
+  --cor-destaque: #e43a12;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  padding: 64px;
+}
+
+h1 {
+  width: 528px;
+  height: 30px;
+  font-size: 24px;
+  font-style: SemiBold;
+  font-weight: 600;
+  line-height: 125%;
+}
+
+p {
+  width: 528px;
+  height: 48px;
+  font-size: 16px;
+  font-style: Regular;
+  font-weight: 400;
+  line-height: 150%;
+}
+
+h2 {
+  width: 520px;
+  height: 20px;
+  font-size: 16px;
+  font-style: SemiBold;
+  font-weight: 600;
+  line-height: 125%;
+  margin-top: 35px;
+  margin-bottom: 15px;
+}
+
+.Container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+input {
+  width: 528px;
+  height: 48px;
+  gap: 8px;
+  border: 2px solid #d6d3d1;
+  border-radius: 8px;
+  border-width: 1px;
+  background-color: aliceblue;
+  color: black;
+  padding: 10px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+}
+
+/* @ Ativa o modo personalizável */
+#genderUser,
+#genderUser::picker(select) {
+  appearance: base-select;
+}
+
+#genderUser {
+  width: 528px;
+  height: 48px;
+  gap: 8px;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  background-color: aliceblue;
+  color: black;
+  padding: 10px;
+  font-family: "Poppins", sans-serif;
+}
+
+#genderUser::picker(select) {
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  background-color: #ffffff;
+  padding: 6px;
+  margin-top: 4px;
+}
+
+/* @ Estilo de cada opçao */
+#genderUser option {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+/* @ Cor diferente na opção selecionada */
+#genderUser option:checked {
+  background-color: var(--cor-destaque);
+  color: #ffffff;
+}
+
+span {
+  color: var(--cor-erro);
+}
+
+#inpuTerms {
+  width: 24px;
+  height: 24px;
+  accent-color: #f3541c;
+}
+
+a {
+  color: var(--cor-destaque);
+}
+
+#terms {
+  width: 528px;
+  height: 48px;
+  font-size: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.buttons {
+  width: 528px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.buttons button {
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.btn-cancel {
+  background-color: #ffffff;
+  color: #e43a12;
+  border: 1px solid #e43a12;
+}
+
+.btn-cancel:hover {
+  background-color: #fff5f2;
+}
+
+.btn-submit {
+  background-color: #e43a12;
+  color: #ffffff;
+  border: none;
+}

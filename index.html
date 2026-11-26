@@ -2,13 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=0.9" />
     <title>Validation Form</title>
-    <meta name="author" content="José Roberto Barbosa Pessoa" />
-    <!-- @ <meta
-      @ name="description"
-      @ content=" Estudantes Trilha Front-end"
-    /> -->
+
+    <meta
+      name="description"
+      content="Feito por José Roberto & Davi Galdino
+      Devs. Trilha Front-end"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -16,88 +17,93 @@
     <p>
       Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.
     </p>
-    <h2>Informações do participante</h2>
+    <div id="box">
+      <h2>Informações do participante</h2>
 
-    <!-- # Input Name -->
-    <div class="nameContainer">
-      <label for="nameUser">Nome Completo</label>
-      <input
-        type="text"
-        name="nameUser"
-        id="nameUser"
-        placeholder="Digite seu Nome"
-        required
-      />
-      <span id="name-rule"></span>
+      <!-- # Input Name -->
+      <div class="Container">
+        <label for="nameUser">Nome Completo</label>
+        <input
+          type="text"
+          name="nameUser"
+          id="nameUser"
+          placeholder="Digite seu Nome"
+          required
+        />
+        <span id="name-rule">invalido</span>
+      </div>
+
+      <!-- # Input Date -->
+      <div class="Container">
+        <label for="dateUser">Data de nascimento</label>
+        <input type="date" name="dateUser" id="dateUser" required />
+        <span id="date-rule">invalido</span>
+      </div>
+
+      <!-- # Input CPF -->
+      <div class="Container">
+        <label for="cpfUser">CPF</label>
+        <input
+          type="text"
+          name="cpfUser"
+          id="cpfUser"
+          placeholder="000.000.000-00"
+          required
+        />
+        <span id="cpf-rule">invalido</span>
+      </div>
+
+      <!-- # Input Gender -->
+      <div class="Container">
+        <label for="genderUser">Sexo</label>
+        <select name="genderUser" id="genderUser" required>
+          <option class="genderOption" value="genderOption">Feminino</option>
+          <option class="genderOption" value="genderOption">Masculino</option>
+        </select>
+        <span id="gender-rule">invalido</span>
+      </div>
+
+      <!-- # Input E-mail -->
+      <div class="Container">
+        <label for="emailUser">E-mail</label>
+        <input
+          type="email"
+          name="emailUser"
+          id="emailUser"
+          placeholder="Digite seu email"
+          required
+        />
+        <span id="email-rule">invalido</span>
+      </div>
+
+      <!-- # Input Phone -->
+      <div class="Container">
+        <label for="phoneUser">Telefone</label>
+        <input
+          type="tel"
+          name="phoneUser"
+          id="phoneUser"
+          placeholder="(99) 99999-9999"
+          required
+        />
+        <span id="phone-rule">invalido</span>
+      </div>
+
+      <!-- # Termos -->
+      <div id="terms">
+        <input type="checkbox" id="inpuTerms" name="terms" required />
+        <label for="inpuTerms">
+          Declaro que li e concordo com os
+          <a href="index.html">Termos e Condições</a> e com a
+          <a href="index.html">Política de Privacidade</a>.
+        </label>
+      </div>
+
+      <div class="buttons">
+        <button type="reset" class="btn-cancel">Cancelar</button>
+        <button type="submit" class="btn-submit">Fazer inscrição</button>
+      </div>
     </div>
-
-    <!-- # Input Date -->
-    <div class="dateContainer">
-      <label for="dateUser">Data de nascimento</label>
-      <input type="date" name="dateUser" id="dateUser" required />
-      <span id="date-rule"></span>
-    </div>
-
-    <!-- # Input CPF -->
-    <div class="cpfContainer">
-      <label for="cpfUser">CPF</label>
-      <input
-        type="text"
-        name="cpfUser"
-        id="cpfUser"
-        placeholder="000.000.000-00"
-        pattern="\d{3}\.\d{3}\.\d{3}-\d{2}"
-        maxlength="14"
-        required
-      />
-      <span id="cpf-rule"></span>
-    </div>
-
-    <!-- # Input Gender -->
-    <div class="genderContainer">
-      <label for="genderUser">Sexo</label>
-      <select name="genderUser" id="genderUser" required>
-        <option value="genderOption">Feminino</option>
-        <option value="genderOption">Masculino</option>
-      </select>
-      <span id="gender-rule"></span>
-    </div>
-
-    <!-- # Input E-mail -->
-    <div class="emailContainer">
-      <label for="emailUser">E-mail</label>
-      <input
-        type="email"
-        name="emailUser"
-        id="emailUser"
-        placeholder="Digite seu email"
-        required
-      />
-      <span id="email-rule"></span>
-    </div>
-
-    <!-- # Input Phone -->
-    <div class="phoneContainer">
-      <label for="phoneUser">Telefone</label>
-      <input
-        type="tel"
-        name="phoneUser"
-        id="phoneUser"
-        placeholder="(99) 99999-9999"
-        pattern="\(\d{2}\)\s\d{4,5}-\d{4}"
-        required
-      />
-      <span id="phone-rule"></span>
-    </div>
-
-    <!-- # Termos -->
-    <input type="checkbox" id="terms" name="terms" required />
-    <label for="terms">
-      Declaro que li e concordo com os
-      <a href="index.html">Termos e Condições</a> e com a
-      <a href="index.html">Política de Privacidade</a>.
-    </label>
-
     <script src="script.js"></script>
   </body>
 </html>
