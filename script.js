@@ -139,20 +139,20 @@ event.preventDefault();
     const emailValid = validateEmail();
     const phoneValid = validatePhone();
 
-    if (
-        nameValid &&
-        dateValid &&
-        cpfValid &&
-        genderValid &&
-        emailValid &&
-        phoneValid &&
-        termsInput.checked
-    ) {
+if (
+    nameValid &&
+    dateValid &&
+    cpfValid &&
+    genderValid &&
+    emailValid &&
+    phoneValid &&
+    termsInput.checked
+) {
     messageRule.textContent = "Inscrição realizada com sucesso!";
     messageRule.style.color = "green";
 } else {
-messageRule.textContent = "Verifique os campos e aceite os termos!";
-messageRule.style.color = "red";
+    messageRule.textContent = "Verifique os campos e aceite os termos!";
+    messageRule.style.color = "red";
 }
 });
 
