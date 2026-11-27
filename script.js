@@ -128,35 +128,31 @@ emailInput.addEventListener("input", validateEmail);
 phoneInput.addEventListener("input", validatePhone);
 
 // botao dde inscricao
-buttonSubmit.addEventListener("click", () => {
+buttonSubmit.addEventListener("click", (event) => {
 
-  const nameValid = validateName();
-  const dateValid = validateDate();
-  const cpfValid = validateCPF();
-  const genderValid = validateGender();
-  const emailValid = validateEmail();
-  const phoneValid = validatePhone();
+event.preventDefault();
 
-// ver se tudo ta certo
-if (
-nameValid &&
-dateValid &&
-cpfValid &&
-genderValid &&
-emailValid &&
-phoneValid &&
-termsInput.checked
-) {
+    const nameValid = validateName();
+    const dateValid = validateDate();
+    const cpfValid = validateCPF();
+    const genderValid = validateGender();
+    const emailValid = validateEmail();
+    const phoneValid = validatePhone();
 
-    showMessage(messageRule, "Inscrição realizada com sucesso!", true);
-
+    if (
+        nameValid &&
+        dateValid &&
+        cpfValid &&
+        genderValid &&
+        emailValid &&
+        phoneValid &&
+        termsInput.checked
+    ) {
+    messageRule.textContent = "Inscrição realizada com sucesso!";
+    messageRule.style.color = "green";
 } else {
-
-    if (!termsInput.checked) {
-        showMessage(messageRule, "Você precisa aceitar os termos!", false);
-} else {
-    showMessage(messageRule, "Verifique os campos preenchidos!", false);
-}
+messageRule.textContent = "Verifique os campos e aceite os termos!";
+messageRule.style.color = "red";
 }
 });
 
