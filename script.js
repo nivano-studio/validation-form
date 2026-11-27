@@ -1,5 +1,5 @@
 
-// elementos html
+// pegar elementos
 const nameInput = document.querySelector("#nameUser");
 const dateInput = document.querySelector("#dateUser");
 const cpfInput = document.querySelector("#cpfUser");
@@ -8,7 +8,7 @@ const emailInput = document.querySelector("#emailUser");
 const phoneInput = document.querySelector("#phoneUser");
 const termsInput = document.querySelector("#inpuTerms");
 
-// imagens
+// pegar menssagens
 const nameRule = document.querySelector("#name-rule");
 const dateRule = document.querySelector("#date-rule");
 const cpfRule = document.querySelector("#cpf-rule");
@@ -16,125 +16,164 @@ const genderRule = document.querySelector("#gender-rule");
 const emailRule = document.querySelector("#email-rule");
 const phoneRule = document.querySelector("#phone-rule");
 
-// validacao ddo nome
-nameInput.addEventListener("input", () => {
-  const name = nameInput.value;
+// ppegar butoes
+const buttonSubmit = document.querySelector(".btn-submit");
+const buttonCancel = document.querySelector(".btn-cancel");
 
-  if (name.trim().includes(" ")) {
-    nameRule.textContent = "Nome válido!";
-    nameRule.classList.add("validaRule");
-    nameRule.classList.remove("invalideRule");
+// limpar mensagens
+nameRule.textContent = "";
+dateRule.textContent = "";
+cpfRule.textContent = "";
+genderRule.textContent = "";
+emailRule.textContent = "";
+phoneRule.textContent = "";
+
+// sexo sem  selecao inicial
+genderInput.selectedIndex = -1;
+
+// mostrar as mensagens
+function showMessage(element, message, valid) {
+  element.textContent = message;
+
+  if (valid) {
+    element.style.color = "var(--cor-sucesso)";
   } else {
-    nameRule.textContent = "Digite seu nome completo";
-    nameRule.classList.add("invalideRule");
-    nameRule.classList.remove("validaRule");
+    element.style.color = "var(--cor-erro)";
   }
-});
+}
 
-// validacao da data
-dateInput.addEventListener("change", () => {
+// nome
+function validateName() {
+  const name = nameInput.value.trim();
+
+  if (name.includes(" ") && name.length >= 5) {
+    showMessage(nameRule, "Nome válido!", true);
+    return true;
+  } else {
+    showMessage(nameRule, "Digite seu nome completo", false);
+    return false;
+  }
+}
+
+// data
+function validateDate() {
   const date = dateInput.value;
+  const today = new Date().toISOString().split("T")[0];
 
-  if (date !== "" && date <= new Date().toISOString().split("T")[0]) {
-    dateRule.textContent = "Data válida!";
-    dateRule.classList.add("validaRule");
-    dateRule.classList.remove("invalideRule");
+  if (date !== "" && date <= today) {
+    showMessage(dateRule, "Data válida!", true);
+    return true;
   } else {
-    dateRule.textContent = "Informe uma data válida";
-    dateRule.classList.add("invalideRule");
-    dateRule.classList.remove("validaRule");
+    showMessage(dateRule, "Informe uma data válida", false);
+    return false;
   }
-});
+}
 
-// validacao do cpf
-cpfInput.addEventListener("input", () => {
+// cpf
+function validateCPF() {
   const cpf = cpfInput.value.replace(/\D/g, "");
 
   if (cpf.length === 11) {
-    cpfRule.textContent = "CPF preenchido!";
-    cpfRule.classList.add("validaRule");
-    cpfRule.classList.remove("invalideRule");
+    showMessage(cpfRule, "CPF preenchido!", true);
+    return true;
   } else {
-    cpfRule.textContent = "Digite os 11 números do CPF";
-    cpfRule.classList.add("invalideRule");
-    cpfRule.classList.remove("validaRule");
+    showMessage(cpfRule, "Digite os 11 números do CPF", false);
+    return false;
   }
-});
+}
 
-// validacao do sexo
-genderInput.addEventListener("change", () => {
-  if (genderInput.value !== "genderOption") {
-    genderRule.textContent = "Opção selecionada!";
-    genderRule.classList.add("validaRule");
-    genderRule.classList.remove("invalideRule");
+// sexo
+function validateGender() {
+  if (genderInput.selectedIndex !== -1) {
+    showMessage(genderRule, "Opção selecionada!", true);
+    return true;
   } else {
-    genderRule.textContent = "Selecione uma opção";
-    genderRule.classList.add("invalideRule");
-    genderRule.classList.remove("validaRule");
+    showMessage(genderRule, "Selecione uma opção", false);
+    return false;
   }
-});
+}
 
-// validacao do gmail
-emailInput.addEventListener("input", () => {
+// gmail
+function validateEmail() {
   const email = emailInput.value;
 
   if (email.includes("@") && email.includes(".")) {
-    emailRule.textContent = "E-mail válido!";
-    emailRule.classList.add("validaRule");
-    emailRule.classList.remove("invalideRule");
+    showMessage(emailRule, "E-mail válido!", true);
+    return true;
   } else {
-    emailRule.textContent = "Insira um endereço de e-mail válido";
-    emailRule.classList.add("invalideRule");
-    emailRule.classList.remove("validaRule");
+    showMessage(emailRule, "E-mail inválido!", false);
+    return false;
   }
-});
+}
 
-// validacao ddo telefono
-phoneInput.addEventListener("input", () => {
+// telefone
+function validatePhone() {
   const phone = phoneInput.value.replace(/\D/g, "");
 
   if (phone.length === 10 || phone.length === 11) {
-    phoneRule.textContent = "Telefone válido!";
-    phoneRule.classList.add("validaRule");
-    phoneRule.classList.remove("invalideRule");
+    showMessage(phoneRule, "Telefone válido!", true);
+    return true;
   } else {
-    phoneRule.textContent = "Telefone inválido";
-    phoneRule.classList.add("invalideRule");
-    phoneRule.classList.remove("validaRule");
+    showMessage(phoneRule, "Telefone inválido!", false);
+    return false;
   }
-});
+}
 
-// botao de inscricao
-const buttonSubmit = document.querySelector(".btn-submit");
+// mensagens dos campos
+nameInput.addEventListener("input", validateName);
+dateInput.addEventListener("change", validateDate);
+cpfInput.addEventListener("input", validateCPF);
+genderInput.addEventListener("change", validateGender);
+emailInput.addEventListener("input", validateEmail);
+phoneInput.addEventListener("input", validatePhone);
 
-buttonSubmit.addEventListener("click", (event) => {
-  event.preventDefault();
+// botao dde inscricao
+buttonSubmit.addEventListener("click", () => {
+
+  const nameValid = validateName();
+  const dateValid = validateDate();
+  const cpfValid = validateCPF();
+  const genderValid = validateGender();
+  const emailValid = validateEmail();
+  const phoneValid = validatePhone();
 
   if (
-    nameInput.value.trim().includes(" ") &&
-    dateInput.value !== "" &&
-    dateInput.value <= new Date().toISOString().split("T")[0] &&
-    cpfInput.value.replace(/\D/g, "").length === 11 &&
-    genderInput.value !== "genderOption" &&
-    emailInput.value.includes("@") &&
-    emailInput.value.includes(".") &&
-    (phoneInput.value.replace(/\D/g, "").length === 10 ||
-      phoneInput.value.replace(/\D/g, "").length === 11) &&
+    nameValid &&
+    dateValid &&
+    cpfValid &&
+    genderValid &&
+    emailValid &&
+    phoneValid &&
     termsInput.checked
   ) {
     alert("Inscrição realizada com sucesso!");
+
   } else {
-    alert("Verifique os campos e aceite os termos!");
+    if (!termsInput.checked) {
+      alert("Você precisa aceitar os termos e condições!");
+    } else {
+      alert("Verifique os campos preenchidos!");
+    }
   }
+
 });
 
-// bbotao de canceelar
-const buttonCancel = document.querySelector(".btn-cancel");
-
+// botao cancelar
 buttonCancel.addEventListener("click", () => {
-  document.querySelectorAll("span").forEach((span) => {
-    span.textContent = "invalido";
-    span.classList.remove("validaRule");
-    span.classList.remove("invalideRule");
-  });
+
+  nameInput.value = "";
+  dateInput.value = "";
+  cpfInput.value = "";
+  genderInput.selectedIndex = -1;
+  emailInput.value = "";
+  phoneInput.value = "";
+  termsInput.checked = false;
+
+  nameRule.textContent = "";
+  dateRule.textContent = "";
+  cpfRule.textContent = "";
+  genderRule.textContent = "";
+  emailRule.textContent = "";
+  phoneRule.textContent = "";
+
 });
