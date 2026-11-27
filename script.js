@@ -137,25 +137,27 @@ buttonSubmit.addEventListener("click", () => {
   const emailValid = validateEmail();
   const phoneValid = validatePhone();
 
-  if (
-    nameValid &&
-    dateValid &&
-    cpfValid &&
-    genderValid &&
-    emailValid &&
-    phoneValid &&
-    termsInput.checked
-  ) {
-    alert("Inscrição realizada com sucesso!");
+// ver se tudo ta certo
+if (
+nameValid &&
+dateValid &&
+cpfValid &&
+genderValid &&
+emailValid &&
+phoneValid &&
+termsInput.checked
+) {
 
-  } else {
+    showMessage(messageRule, "Inscrição realizada com sucesso!", true);
+
+} else {
+
     if (!termsInput.checked) {
-      alert("Você precisa aceitar os termos e condições!");
-    } else {
-      alert("Verifique os campos preenchidos!");
-    }
-  }
-
+        showMessage(messageRule, "Você precisa aceitar os termos!", false);
+} else {
+    showMessage(messageRule, "Verifique os campos preenchidos!", false);
+}
+}
 });
 
 // botao cancelar
