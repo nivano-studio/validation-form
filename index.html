@@ -12,11 +12,11 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Formulário de inscrição</h1>
-    <p>
-      Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.
-    </p>
-    <div id="box">
+    <div id="containerLeft">
+      <h1>Formulário de inscrição</h1>
+      <p>
+        Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.
+      </p>
       <h2>Informações do participante</h2>
 
       <!-- # Input Name -->
@@ -29,14 +29,14 @@
           placeholder="Digite seu Nome"
           required
         />
-        <span id="name-rule">invalido</span>
+        <span id="name-rule"></span>
       </div>
 
       <!-- # Input Date -->
       <div class="Container">
         <label for="dateUser">Data de nascimento</label>
         <input type="date" name="dateUser" id="dateUser" required />
-        <span id="date-rule">invalido</span>
+        <span id="date-rule"></span>
       </div>
 
       <!-- # Input CPF -->
@@ -49,7 +49,7 @@
           placeholder="000.000.000-00"
           required
         />
-        <span id="cpf-rule">invalido</span>
+        <span id="cpf-rule"></span>
       </div>
 
       <!-- # Input Gender -->
@@ -59,7 +59,7 @@
           <option class="genderOption" value="genderOption">Feminino</option>
           <option class="genderOption" value="genderOption">Masculino</option>
         </select>
-        <span id="gender-rule">invalido</span>
+        <span id="gender-rule"></span>
       </div>
 
       <!-- # Input E-mail -->
@@ -69,10 +69,10 @@
           type="email"
           name="emailUser"
           id="emailUser"
-          placeholder="Digite seu email"
+          placeholder="email@dominio.com"
           required
         />
-        <span id="email-rule">invalido</span>
+        <span id="email-rule"></span>
       </div>
 
       <!-- # Input Phone -->
@@ -85,7 +85,7 @@
           placeholder="(99) 99999-9999"
           required
         />
-        <span id="phone-rule">invalido</span>
+        <span id="phone-rule"></span>
       </div>
 
       <!-- # Termos -->
@@ -97,11 +97,19 @@
           <a href="index.html">Política de Privacidade</a>.
         </label>
       </div>
-
       <div class="buttons">
         <button type="reset" class="btn-cancel">Cancelar</button>
         <button type="submit" class="btn-submit">Fazer inscrição</button>
       </div>
+    </div>
+
+    <div id="containerRight">
+      <img src="assets/ilustration.png" alt="Ilustration" id="Ilustration" />
+      <img
+        src="assets/logo-trilhas-inova.png"
+        alt="Logo Trilhas"
+        id="logoTrilhas"
+      />
     </div>
     <script src="script.js"></script>
   </body>
